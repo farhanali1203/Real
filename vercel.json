@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "index.py",
+      "use": "@vercel/python",
+      "config": {
+        "maxLambdaSize": "50mb",
+        "runtime": "python3.9"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "index.py",
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Owner-Key"
+      }
+    }
+  ],
+  "env": {
+    "FLASK_ENV": "production",
+    "FLASK_DEBUG": "0",
+    "OWNER_SECRET": "@owner-secret",
+    "WHATSAPP_TOKEN": "@whatsapp-token",
+    "TWILIO_ACCOUNT_SID": "@twilio-sid",
+    "TWILIO_AUTH_TOKEN": "@twilio-token"
+  },
+  "regions": ["bom1"]  // Mumbai region for better latency in India
+}
